@@ -1,0 +1,66 @@
+{
+    "name": "sonnenglas/takealot-php-sdk",
+    "description": "Framework-agnostic PHP SDK for the Takealot Marketplace API (sales, offers, transactions, balances, returns, shipments) with continuation-token pagination and 429 retry handling.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["takealot", "marketplace", "south-africa", "sdk", "ecommerce", "psr-18"],
+    "homepage": "https://github.com/sonnenglas/takealot-php-sdk",
+    "authors": [
+        {
+            "name": "SONNENGLAS",
+            "homepage": "https://www.sonnenglas.net/"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/sonnenglas/takealot-php-sdk/issues",
+        "source": "https://github.com/sonnenglas/takealot-php-sdk",
+        "docs": "https://github.com/sonnenglas/takealot-php-sdk/blob/master/docs/README.md",
+        "security": "https://github.com/sonnenglas/takealot-php-sdk/security/policy"
+    },
+    "require": {
+        "php": ">=8.2",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.0 || ^2.0",
+        "php-http/discovery": "^1.19"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^1.12",
+        "guzzlehttp/guzzle": "^7.8",
+        "php-http/mock-client": "^1.6",
+        "friendsofphp/php-cs-fixer": "^3.50"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Recommended PSR-18 HTTP client for production use."
+    },
+    "autoload": {
+        "psr-4": {
+            "Sonnenglas\\Takealot\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sonnenglas\\Takealot\\Tests\\": "tests/",
+            "Sonnenglas\\Takealot\\Tests\\Fixtures\\": "tests/Fixtures/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=512M",
+        "cs-fix": "php-cs-fixer fix",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "check": [
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
