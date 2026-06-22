@@ -5,6 +5,8 @@
 /.php-cs-fixer.cache
 /.phpstan.cache/
 /coverage/
+# Takealot's OpenAPI spec is login-gated/proprietary — keep it out of the public repo.
+/openapi.json
 .DS_Store
 .idea/
 .vscode/
