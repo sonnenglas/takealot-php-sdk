@@ -26,8 +26,8 @@ final readonly class SellerReturn
      * @param list<ReturnTransaction> $transactions
      */
     public function __construct(
-        public int $sellerReturnId,
-        public int $orderId,
+        public ?int $sellerReturnId = null,
+        public ?int $orderId = null,
         public ?int $offerId = null,
         public ?int $tsinId = null,
         public ?string $returnReferenceNumber = null,
@@ -52,8 +52,8 @@ final readonly class SellerReturn
         $reason = self::optionalString($data, 'return_reason');
 
         return new self(
-            sellerReturnId: self::requireInt($data, 'seller_return_id'),
-            orderId: self::requireInt($data, 'order_id'),
+            sellerReturnId: self::optionalInt($data, 'seller_return_id'),
+            orderId: self::optionalInt($data, 'order_id'),
             offerId: self::optionalInt($data, 'offer_id'),
             tsinId: self::optionalInt($data, 'tsin_id'),
             returnReferenceNumber: self::optionalString($data, 'return_reference_number'),

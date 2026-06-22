@@ -39,7 +39,7 @@ final class TransactionTest extends TestCase
     }
 
     #[Test]
-    public function it_requires_only_transaction_id(): void
+    public function it_defaults_everything_but_transaction_id(): void
     {
         $dto = Transaction::fromArray(['transaction_id' => 7]);
 
@@ -50,6 +50,21 @@ final class TransactionTest extends TestCase
         $this->assertNull($dto->vatMultiplier);
         $this->assertNull($dto->createdAt);
         $this->assertNull($dto->references);
+    }
+
+    #[Test]
+    public function it_hydrates_a_partial_fields_subset_without_throwing(): void
+    {
+        // The API supports `fields=` subsetting and marks no field required, so a
+        // row missing the transaction_id identity must hydrate it to null, not throw.
+        $dto = Transaction::fromArray([
+            'amount_incl_vat' => 50,
+            'created_at' => '2024-01-15T12:34:56+02:00',
+        ]);
+
+        $this->assertNull($dto->transactionId);
+        $this->assertSame(50.0, $dto->amountInclVat);
+        $this->assertSame('2024-01-15T12:34:56+02:00', $dto->createdAt);
     }
 
     #[Test]

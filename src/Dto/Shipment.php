@@ -21,7 +21,7 @@ final readonly class Shipment
      * @param list<ShipmentItem> $shipmentItems
      */
     public function __construct(
-        public int $shipmentId,
+        public ?int $shipmentId = null,
         public ?string $reference = null,
         public ?Region $destinationRegion = null,
         public ?bool $shipped = null,
@@ -50,7 +50,7 @@ final readonly class Shipment
         $state = self::optionalString($data, 'purchase_order_state');
 
         return new self(
-            shipmentId: self::requireInt($data, 'shipment_id'),
+            shipmentId: self::optionalInt($data, 'shipment_id'),
             reference: self::optionalString($data, 'reference'),
             destinationRegion: $region !== null && $region !== '' ? Region::tryFrom($region) : null,
             shipped: self::optionalBool($data, 'shipped'),

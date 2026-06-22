@@ -19,7 +19,7 @@ final readonly class Transaction
     use HydratesFromArray;
 
     public function __construct(
-        public int $transactionId,
+        public ?int $transactionId = null,
         public ?TransactionType $transactionType = null,
         public ?string $transactionTypeRaw = null,
         public ?float $amountInclVat = null,
@@ -38,7 +38,7 @@ final readonly class Transaction
         $references = self::optionalAssocArray($data, 'references');
 
         return new self(
-            transactionId: self::requireInt($data, 'transaction_id'),
+            transactionId: self::optionalInt($data, 'transaction_id'),
             transactionType: $type !== null && $type !== '' ? TransactionType::tryFrom($type) : null,
             transactionTypeRaw: $type,
             amountInclVat: self::optionalFloat($data, 'amount_incl_vat'),

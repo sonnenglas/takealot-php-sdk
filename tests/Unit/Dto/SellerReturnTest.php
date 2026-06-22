@@ -45,7 +45,7 @@ final class SellerReturnTest extends TestCase
     }
 
     #[Test]
-    public function it_requires_only_identity_fields_and_defaults_the_rest(): void
+    public function it_hydrates_from_identity_fields_and_defaults_the_rest(): void
     {
         $dto = SellerReturn::fromArray([
             'seller_return_id' => 1,
@@ -59,6 +59,22 @@ final class SellerReturnTest extends TestCase
         $this->assertNull($dto->returnRegion);
         $this->assertSame([], $dto->outcomes);
         $this->assertSame([], $dto->transactions);
+    }
+
+    #[Test]
+    public function it_hydrates_a_partial_fields_subset_without_throwing(): void
+    {
+        // The API supports `fields=` subsetting and marks no field required, so a
+        // row missing the identity keys must hydrate them to null, not throw.
+        $dto = SellerReturn::fromArray([
+            'sku' => 'SKU-9',
+            'quantity' => 3,
+        ]);
+
+        $this->assertNull($dto->sellerReturnId);
+        $this->assertNull($dto->orderId);
+        $this->assertSame('SKU-9', $dto->sku);
+        $this->assertSame(3, $dto->quantity);
     }
 
     #[Test]

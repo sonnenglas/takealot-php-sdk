@@ -60,7 +60,7 @@ final class ShipmentTest extends TestCase
     }
 
     #[Test]
-    public function it_requires_only_shipment_id_and_defaults_the_rest(): void
+    public function it_hydrates_from_shipment_id_and_defaults_the_rest(): void
     {
         $dto = Shipment::fromArray(['shipment_id' => 1]);
 
@@ -69,5 +69,20 @@ final class ShipmentTest extends TestCase
         $this->assertNull($dto->shipmentType);
         $this->assertNull($dto->purchaseOrderState);
         $this->assertSame([], $dto->shipmentItems);
+    }
+
+    #[Test]
+    public function it_hydrates_a_partial_fields_subset_without_throwing(): void
+    {
+        // The API supports `fields=` subsetting and marks no field required, so a
+        // row missing the shipment_id identity must hydrate it to null, not throw.
+        $dto = Shipment::fromArray([
+            'reference' => 'PO-1',
+            'shipped' => true,
+        ]);
+
+        $this->assertNull($dto->shipmentId);
+        $this->assertSame('PO-1', $dto->reference);
+        $this->assertTrue($dto->shipped);
     }
 }

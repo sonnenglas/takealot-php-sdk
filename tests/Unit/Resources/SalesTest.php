@@ -58,6 +58,28 @@ final class SalesTest extends TestCase
     }
 
     #[Test]
+    public function it_hydrates_sales_from_a_partial_fields_subset_without_throwing(): void
+    {
+        // `fields=sku,quantity` returns rows without the identity columns; the API
+        // marks no field required, so the Sale DTO must hydrate them to null.
+        $this->mock->addResponse(new Response(200, [], (string) json_encode([
+            'items' => [
+                ['sku' => 'SKU-1', 'quantity' => 2],
+                ['sku' => 'SKU-2', 'quantity' => 4],
+            ],
+        ], JSON_THROW_ON_ERROR)));
+
+        $page = $this->sales->list(['fields' => 'sku,quantity']);
+
+        $this->assertCount(2, $page->items);
+        $this->assertInstanceOf(Sale::class, $page->items[0]);
+        $this->assertNull($page->items[0]->orderId);
+        $this->assertNull($page->items[0]->orderItemId);
+        $this->assertSame('SKU-1', $page->items[0]->sku);
+        $this->assertSame(2, $page->items[0]->quantity);
+    }
+
+    #[Test]
     public function it_normalises_missing_continuation_token_to_null(): void
     {
         $this->mock->addResponse(new Response(200, [], '{"items":[],"limit":20}'));
