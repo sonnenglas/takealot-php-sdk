@@ -8,6 +8,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 _Nothing yet._
 
+## [1.0.1] - 2026-06-23
+
+### Changed
+
+- Package author metadata and README credits now list Przemek Peron
+  (`przemek@sonnenglas.net`) instead of the generic SONNENGLAS label.
+
 ## [1.0.0] - 2026-06-20
 
 First stable release. A framework-agnostic, read-only PHP client for the
