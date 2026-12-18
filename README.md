@@ -1,5 +1,7 @@
 # takealot-php-sdk
 
+Maintained by [Przemek Peron](https://github.com/przemekperon).
+
 Framework-agnostic PHP SDK for the
 [Takealot Marketplace API](https://marketplace-api.takealot.com/v1/docs) —
 read seller sales, offers, transactions, balances, returns, shipments,
